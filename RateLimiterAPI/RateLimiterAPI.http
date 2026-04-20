@@ -1,0 +1,75 @@
+@RateLimiterAPI_HostAddress = http://localhost:5277
+
+### Test Rate Limit Check
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: test-client-123
+
+###
+
+### Test Rate Limit Stats
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/stats
+ClientId: test-client-123
+
+###
+
+### Test Rate Limit with Detailed Response
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/test
+ClientId: test-client-123
+
+###
+
+### Get Storage Statistics (Admin)
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/admin/storage-stats
+
+###
+
+### Force Cleanup (Admin)
+POST {{RateLimiterAPI_HostAddress}}/api/ratelimit/admin/cleanup
+Content-Type: application/json
+
+###
+
+### Get Metrics Summary
+GET {{RateLimiterAPI_HostAddress}}/api/metrics/summary
+
+###
+
+### Get Prometheus Metrics
+GET {{RateLimiterAPI_HostAddress}}/api/metrics/prometheus
+
+###
+
+### Test Multiple Requests to Trigger Rate Limit
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: test-client-456
+
+###
+
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: test-client-456
+
+###
+
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: test-client-456
+
+###
+
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: test-client-456
+
+###
+
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: test-client-456
+
+###
+
+### Test with Invalid ClientId (Should Fail)
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
+ClientId: 
+
+###
+
+### Test with Missing ClientId (Should Fail)
+GET {{RateLimiterAPI_HostAddress}}/api/ratelimit/check
